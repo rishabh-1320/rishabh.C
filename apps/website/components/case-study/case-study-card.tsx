@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Text, cn } from "@packages/ds-ui";
 import { MinimalBadge } from "../home-ds/library/misc/minimal-badge";
 import { ArrowCircleButton } from "../home-ds/library/misc/arrow-circle-button";
@@ -39,21 +40,26 @@ export function CaseStudyCard({
   metric,
   metricLabel
 }: CaseStudyCardProps) {
-  const isFeatured = variant === "featured";
   const isCompact = variant === "compact";
 
   const body = (
-    <div className={cn("flex flex-col", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image}
-        alt={alt}
-        loading="lazy"
-        className={cn(
-          "w-full rounded-ds-card object-cover",
-          isFeatured ? "aspect-[1152/556]" : isCompact ? "aspect-[7/5]" : "aspect-[16/9]"
-        )}
-      />
+    <div className={cn("group flex flex-col", className)}>
+      {/* Same fixed-frame hover pattern as the homepage's work cards (see
+          home-ds/library/cards/project-card.tsx): shadow + zoom live on this
+          static-sized wrapper, not the card as a whole, so the visible corner
+          never moves and the shadow doesn't bleed under the text below. This
+          card previously had no hover reaction at all — every other card
+          type on the site had already gained one. `shadow-ds-card` (not
+          `-hover`) to match: a soft lift, not a pronounced "elevated card". */}
+      <div className="relative aspect-video w-full overflow-hidden rounded-ds-card transition-shadow duration-slow group-hover:shadow-ds-card">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="object-cover transition-transform duration-slow ease-out-quart group-hover:scale-110"
+        />
+      </div>
 
       {isCompact ? (
         <div className="flex flex-col gap-4 px-12 py-8">

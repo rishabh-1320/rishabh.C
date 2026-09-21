@@ -4,13 +4,13 @@ import { BadgeGroup } from "../misc/badge-group";
 import { TextContainerCase } from "../texts/text-container-case";
 
 /**
- * Figma "Visual Block" (node 572:7926) — a bordered 837:471 media well with an
+ * Figma "Visual Block" (node 572:7926) — a bordered media well with an
  * optional caption strip beneath it (badge row + italic caption).
  *
  * Two things are deliberately not copied literally from the Figma export:
- *  - The symbol's `w-[837px]` is the canvas frame width, not a constraint. The
- *    real instance inside `side-text` (node 573:8034) stretches to `w-full`, so
- *    the width comes from the parent here and only the *ratio* is pinned.
+ *  - The ratio is pinned to 16:9 (site-wide standard for real images), not the
+ *    symbol's 837:471 canvas frame — close but not identical. Width still comes
+ *    from the parent (`w-full`), only the ratio is fixed.
  *  - Figma models the caption strip with a `visualOnly` boolean. Here it is
  *    inferred instead: the strip renders when there is something to put in it.
  *
@@ -37,7 +37,7 @@ export function VisualBlock({
     <figure className={cn("flex w-full flex-col items-start gap-4", className)}>
       <div
         className={cn(
-          "relative flex aspect-[837/471] w-full flex-col items-start overflow-hidden border border-ds-hairline",
+          "relative flex aspect-video w-full flex-col items-start overflow-hidden border border-ds-hairline transition-all duration-slow ease-out-quart hover:-translate-y-1 hover:shadow-ds-card-hover",
           visualClassName
         )}
       >

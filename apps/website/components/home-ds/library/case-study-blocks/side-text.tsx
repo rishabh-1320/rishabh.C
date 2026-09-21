@@ -18,6 +18,12 @@ import { VisualBlock } from "./visual-block";
  * The visual is its own case: the full-variant instances show `VisualBlock`'s
  * placeholder well with no real media in it, so `showVisual` exists to render
  * the well without passing a child. Passing `visual` implies it.
+ *
+ * The body overrides `Prose`'s default 18px down to 14px: `Prose` is also
+ * what the main reading column uses, so at the shared size a sidebar's
+ * supporting note was reading as equally important as the primary narrative
+ * beside it. 14px keeps it legible while making the size difference between
+ * "main content" and "margin note" actually visible.
  */
 export function SideText({
   eyebrow,
@@ -49,7 +55,11 @@ export function SideText({
       )}
       {title && <TextContainerCase type="Section Title">{title}</TextContainerCase>}
       {withVisual && <VisualBlock>{visual}</VisualBlock>}
-      {body && <TextContainerCase type="Prose">{body}</TextContainerCase>}
+      {body && (
+        <TextContainerCase type="Prose" className="!text-[14px] !leading-[1.4]">
+          {body}
+        </TextContainerCase>
+      )}
     </div>
   );
 }

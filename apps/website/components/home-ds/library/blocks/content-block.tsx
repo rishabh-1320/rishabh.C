@@ -24,10 +24,12 @@ const PAD_BOTTOM: Record<PadBottom, string> = {
 /**
  * Figma "content-block" — the inner 1200px-wide unit every piece of homepage
  * content sits in: border-x + optional border-b (gray/200), corner
- * dot-connect marks at the bottom edge, and a padding rhythm that varies by
- * what it's introducing (a section title gets more top air than a plain
- * content row). `padX=false` is for children that already carry their own
- * horizontal padding (e.g. the divider-variant MetricCardDiv grid).
+ * dot-connect marks at the bottom edge (following `bottomBorder` — a dot
+ * marking a joint that has no line doesn't mean anything), and a padding
+ * rhythm that varies by what it's introducing (a section title gets more top
+ * air than a plain content row). `padX=false` is for children that already
+ * carry their own horizontal padding (e.g. the divider-variant MetricCardDiv
+ * grid).
  */
 export function ContentBlock({
   children,
@@ -56,8 +58,12 @@ export function ContentBlock({
       )}
     >
       {children}
-      <DotConnect side="left" />
-      <DotConnect side="right" />
+      {bottomBorder && (
+        <>
+          <DotConnect side="left" />
+          <DotConnect side="right" />
+        </>
+      )}
     </div>
   );
 }

@@ -83,8 +83,11 @@ export const dsTokens = {
     // Case-study template — mockup window-chrome frame
     "mockup-bg": "#F4F1EC", // warm cream body behind a mockup screenshot
     "mockup-bar": "rgba(0, 0, 0, 0.02)", // the 32px chrome bar above the screenshot
-    "hp-metric-ink": "#120D0D", // the stat numeral in the social-proof band (Figma 593:10901)
-    "hp-muted": "#A5A19C", // THE single muted-text grey in Homepage 6 (eyebrows, descriptions, badges, meta)
+    // Was its own #120D0D — indistinguishable from `heading` (#181818) at this size,
+    // just a second near-black doing the same job. Consolidated to remove the redundancy.
+    "hp-metric-ink": "#181818", // the stat numeral in the social-proof band (Figma 593:10901)
+    "hp-muted": "#75706A", // THE single muted-text grey in Homepage 6 (eyebrows, descriptions, badges, meta)
+    // Darkened from #A5A19C (2.5:1 on white — fails WCAG AA) to 4.78:1, same warm hue.
     "avatar-placeholder": "#D9D9D9", // testimonial avatar fallback fill before a real photo is set
 
     // ── Case-study template, Figma "Port 26" case-study frames (additive) ──
@@ -195,13 +198,23 @@ export const dsTokens = {
     // Homepage 2026 refresh — new roles only; existing roles above are untouched
     // so other routes (case studies, global chrome) render exactly as before.
     "hp-eyebrow": { size: "14px", lh: "1.4", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-eyebrow-loose": { size: "14px", lh: "1.4", weight: "400", tracking: "0.1em", family: "inter" },
+    // Weight 400 → 600: the hero/footer eyebrow ("Product Designer") was lighter
+    // than the section eyebrows restyled below (SectionHeader) — same role, same
+    // signpost job, so they should be one consistent treatment, not two.
+    "hp-eyebrow-loose": { size: "14px", lh: "1.4", weight: "600", tracking: "0.1em", family: "inter" },
     "hp-title": { size: "48px", lh: "1.3", weight: "300", tracking: "-0.025em", family: "inter" },
-    "hp-headline": { size: "36px", lh: "1.1", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-card-title": { size: "24px", lh: "1.1", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-body": { size: "15px", lh: "1.4", weight: "400", tracking: "-0.025em", family: "inter" },
+    "hp-headline": { size: "36px", lh: "1.1", weight: "500", tracking: "-0.025em", family: "inter" },
+    "hp-card-title": { size: "24px", lh: "1.1", weight: "500", tracking: "-0.025em", family: "inter" },
+    // 16px, not the orphan 15px — the only size on the scale between 14 and 20 that isn't a real step.
+    // Tracking loosened from the site-wide -0.025em: that value was tuned for large
+    // display type and just crowds small reading text. Size-appropriate tracking is
+    // one of the concrete things separating a considered type system from a single
+    // blanket value applied everywhere regardless of size.
+    "hp-body": { size: "16px", lh: "1.5", weight: "400", tracking: "-0.01em", family: "inter" },
     "hp-year": { size: "32px", lh: "1.1", weight: "300", tracking: "-0.025em", family: "inter" },
-    "hp-bio": { size: "24px", lh: "1.3", weight: "300", tracking: "-0.025em", family: "inter" },
+    // lh 1.3 → 1.5: fine for a single short line, too tight once this wraps to 3 —
+    // the About bio is exactly that.
+    "hp-bio": { size: "24px", lh: "1.5", weight: "300", tracking: "-0.015em", family: "inter" },
     "hp-meta": { size: "12px", lh: "1.4", weight: "400", tracking: "-0.025em", family: "inter" },
     "hp-caption": { size: "13px", lh: "1.4", weight: "400", tracking: "-0.025em", family: "inter" },
     "hp-subtitle": { size: "16px", lh: "1.4", weight: "400", tracking: "-0.025em", family: "inter" },
@@ -209,14 +222,19 @@ export const dsTokens = {
 
     // Homepage 6 refresh — new roles traced from the Figma export (Inter, weight 400,
     // ‑0.025em everywhere except hp-metric which Figma sets to 0 tracking)
-    "hp-label": { size: "14px", lh: "1.1", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-section-title": { size: "40px", lh: "1.3", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-card-title-lg": { size: "32px", lh: "1.1", weight: "400", tracking: "-0.025em", family: "inter" },
-    "hp-card-title-sm": { size: "20px", lh: "1.1", weight: "400", tracking: "-0.025em", family: "inter" },
+    // lh 1.1 was tuned for a one-line label; also used for wrapping sentences
+    // (SectionHeader's intro), where 1.1 crowds line 2 into line 1. Loosened lh
+    // and tracking don't hurt the one-line uses (tags, meta) and fix the wrapped one.
+    "hp-label": { size: "14px", lh: "1.4", weight: "400", tracking: "-0.01em", family: "inter" },
+    // Heading-family roles bumped to weight 500 (Medium) — at 400 they matched hp-body's
+    // weight exactly, so headings carried no more visual weight than the text under them.
+    "hp-section-title": { size: "40px", lh: "1.3", weight: "500", tracking: "-0.025em", family: "inter" },
+    "hp-card-title-lg": { size: "32px", lh: "1.1", weight: "500", tracking: "-0.025em", family: "inter" },
+    "hp-card-title-sm": { size: "20px", lh: "1.1", weight: "500", tracking: "-0.025em", family: "inter" },
     "hp-metric": { size: "48px", lh: "normal", weight: "400", tracking: "0em", family: "inter" },
     // Figma's footer wordmark is explicitly tracking-[-0.96px] at 64px (-0.96/64 = -0.015em),
     // not the -0.025em every other hp-* role uses — measured, not a typo.
-    "hp-brand": { size: "64px", lh: "0.9", weight: "400", tracking: "-0.015em", family: "inter" },
+    "hp-brand": { size: "64px", lh: "0.9", weight: "500", tracking: "-0.015em", family: "inter" },
 
     // Case-study restyle — reading-context roles (section headings + long-form
     // body copy); additive, only used inside components/case-study/*.

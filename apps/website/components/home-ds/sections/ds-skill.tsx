@@ -1,8 +1,9 @@
 import type { HomeContent } from "@/lib/types";
 import { Section, Text } from "@packages/ds-ui";
 import { TitleContainer } from "../library/texts/title-container";
-import { MethodologyGrid } from "../site-components/methodology-grid";
+import { EmphasizePhrase, MethodologyGrid } from "../site-components/methodology-grid";
 import { AiToolTile } from "../library/ai-tools/ai-tool-tile";
+import { Marquee } from "../site-components/marquee";
 import { ContainerBlock } from "../library/blocks/container-block";
 import { ContentBlock } from "../library/blocks/content-block";
 
@@ -47,19 +48,21 @@ export function DsSkill({
         <ContentBlock className="flex flex-col gap-18">
           <div className="flex flex-col gap-2">
             <Text variant="hp-headline" className="!text-ds-heading">
-              {aiWorkflow.heading}
+              <EmphasizePhrase text={aiWorkflow.heading} phrase="I decide" />
             </Text>
             <Text variant="hp-body">{aiWorkflow.intro}</Text>
           </div>
 
-          {/* Figma lays the tiles out as a static row spread evenly across the
-              full content column, not a scrolling marquee — so the whole set
-              is readable at rest. */}
-          <div className="flex flex-wrap items-center justify-between gap-6">
+          {/* A continuous right-to-left drift rather than Figma's static row:
+              five tiles in a wide column left most of it empty, and the motion
+              is what marks this as a set you scan rather than a fixed list.
+              Marquee handles the edge fades, the tooltip pause, and sitting
+              still under prefers-reduced-motion. */}
+          <Marquee>
             {aiWorkflow.tools.map((tool) =>
               tool.icon ? <AiToolTile key={tool.name} name={tool.name} icon={tool.icon} /> : null
             )}
-          </div>
+          </Marquee>
         </ContentBlock>
       </ContainerBlock>
     </Section>

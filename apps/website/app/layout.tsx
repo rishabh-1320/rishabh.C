@@ -11,13 +11,13 @@ const CLARITY_PROJECT_ID = "xsvkj8z011";
 
 export const metadata: Metadata = {
   title: {
-    default: "rishabh's portfolio",
-    template: "%s | rishabh"
+    default: "Rishabh Choudhary — Product Designer, B2B SaaS",
+    template: "%s | Rishabh"
   },
   description: "B2B enterprise product designer. Systems thinker. Uses AI to ship designs in production code.",
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "rishabh's portfolio",
+    title: "Rishabh Choudhary — Product Designer, B2B SaaS",
     description: "B2B enterprise product designer. Systems thinker. Uses AI to ship designs in production code.",
     type: "website",
     url: siteUrl
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "rishabh's portfolio",
+    title: "Rishabh Choudhary — Product Designer, B2B SaaS",
     description: "B2B enterprise product designer. Systems thinker. Uses AI to ship designs in production code."
     // twitter:image falls back to app/opengraph-image.tsx
   }

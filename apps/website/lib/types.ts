@@ -3,12 +3,20 @@ export type NavItem = {
   href: string;
 };
 
+/** One dashboard in the hero carousel. An empty `src` renders a placeholder frame. */
+export type HeroSlide = {
+  src: string;
+  alt: string;
+  /** The light label shown under the frame, and the dot's accessible name. */
+  caption: string;
+};
+
 export type HeroContent = {
   eyebrow: string;
   h1: string;
   subLine: string;
   metrics: string[];
-  image: string;
+  dashboards: HeroSlide[];
 };
 
 export type StatItem = {
@@ -20,7 +28,7 @@ export type IdeologyPrinciple = {
   id: string;
   title: string;
   description: string;
-  variant: "light" | "brand" | "blue" | "dark";
+  variant: "light" | "brand" | "blue" | "dark" | "accent";
   icon?: "systems" | "production" | "ai" | "function";
 };
 

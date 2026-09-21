@@ -3,8 +3,7 @@ import { NavBar } from "@/components/home-ds/site-components/nav-bar";
 
 const CASE_STUDY_NAV_LINKS = [
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
-  { label: "Journey", href: "/#journey" }
+  { label: "About", href: "/#about" }
 ];
 
 /**

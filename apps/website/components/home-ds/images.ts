@@ -14,7 +14,11 @@ export const workImages: Record<string, string> = {
   "work-hrms": base("1666875753105-c63a6f3bdc86"), // analytics dashboard
   "work-onboarding": base("1560265036-021b3652b490"), // onboarding / welcome team
   "work-design-system": base("1581079948988-537795b40f5f"), // color swatches / system
-  "work-omny": base("1553877522-43269d4ea984") // workspace navigation / multi-brand
+  "work-omny": "/casestudy/omny/omn-thumb-1.png", // local, not Unsplash: the real Omny thumbnail
+  // Composed from the case study's own hero screenshot rather than stock: the
+  // admin dashboard bleeding off a light green wash, with the piece's hook set
+  // in Inter. Source: scratchpad make_thumbnail.py, output committed here.
+  "work-prototype-production": "/casestudy/prototype-to-production/00-card-thumbnail.png"
 };
 
 /** AI exploration cards, keyed by AIExplorationCard.id */
@@ -25,11 +29,14 @@ export const explorationImages: Record<string, string> = {
   "spec-diff": base("1515879218367-8466d910aaa4") // code editor
 };
 
-/** About gallery — distinct workspace/process shots */
+/**
+ * About gallery — Rishabh's own photos, local rather than Unsplash. `position`
+ * is the crop anchor inside the 16:9 frame: the portrait is tall, so a centred
+ * crop shows mostly grass and sky — 57% down keeps the face in frame.
+ */
 export const galleryImages = [
-  { src: base("1621111848501-8d3634f82336"), alt: "Design workspace" },
-  { src: base("1581291518633-83b4ebd1d83e"), alt: "Wireframe sketches" },
-  { src: base("1487338875411-8880f74114a2"), alt: "Desk and notes" }
+  { src: "/about/rishabh-hills.jpg", alt: "Rishabh standing in tall grass on a hillside", position: "object-[50%_57%]" },
+  { src: "/about/amber-fort.jpg", alt: "Amber Fort lit up at dusk above Maota Lake, Jaipur", position: "object-center" }
 ];
 
 /** About's career-timeline portrait — distinct from the gallery above */

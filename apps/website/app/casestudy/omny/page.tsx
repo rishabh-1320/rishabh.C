@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Section } from "@packages/ds-ui";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { CtaFooter } from "@/components/home-ds/site-components/cta-footer";
@@ -6,7 +7,6 @@ import { MoreProjects } from "@/components/case-study/more-projects";
 import { CaseHero } from "@/components/case-study/template/case-hero";
 import { CaseMetrics } from "@/components/case-study/template/case-metrics";
 import { CaseChapter } from "@/components/case-study/template/case-chapter";
-import { CasePullQuote } from "@/components/case-study/template/case-pull-quote";
 import { ThreeColumnBlock } from "@/components/home-ds/library/case-study-blocks/three-column-block";
 import { VisualBlock } from "@/components/home-ds/library/case-study-blocks/visual-block";
 import { EndOfArticleMarker } from "@/components/home-ds/library/case-study-blocks/end-of-article-marker";
@@ -24,14 +24,17 @@ const chapterById = (id: string) => {
   return chapter;
 };
 
+/** A 16:9 image filling a `VisualBlock` well (the well supplies the ratio). */
+function OmnyVisual({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
+  return <Image src={src} alt={alt} fill priority={priority} sizes="100vw" className="object-cover" />;
+}
+
 /**
  * Omny multi-workspace navigation.
  *
- * Every visual is an empty `VisualBlock` well: the work is specified but not
- * built, and no screens have been supplied yet. Captions come from the brief and
- * describe what each slot must eventually hold, so whoever fills them knows what
- * the image has to do. Replace each `<VisualBlock caption=… />` with a real
- * `MockupFrame` (or pass the media as children) as the screens arrive.
+ * Visuals live in `public/casestudy/omny/`, named by slot: `omn-hero-1` is
+ * VISUAL 1 and `omn-vis-2`…`omn-vis-5` follow in page order (the card
+ * thumbnail, `omn-thumb-1`, is wired in `workImages`).
  */
 export default function OmnyCaseStudyPage() {
   return (
@@ -44,59 +47,68 @@ export default function OmnyCaseStudyPage() {
           title={omnyCaseStudy.hero.title}
           accent={omnyCaseStudy.hero.accent}
           subtitle={omnyCaseStudy.hero.subtitle}
-          showVisual
-          caption="The Brand Portfolio landing screen — the new default for multi-workspace users."
+          visual={
+            <OmnyVisual
+              src="/casestudy/omny/omn-hero-1.png"
+              alt="The All Accounts dashboard running a costly query on login, with the workspace switcher open — the first thing users did was switch workspace."
+              priority
+            />
+          }
+          caption="Every login opened All Accounts and ran a costly query. The first thing people did was switch workspace."
         />
 
         {omnyCaseStudy.stats && <CaseMetrics stats={omnyCaseStudy.stats} />}
       </Section>
 
-      <CaseChapter {...chapterById("contradiction")} />
-
-      <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="Today: every multi-workspace login defaults into All Accounts, then the user re-selects scope by hand." />
-      </ThreeColumnBlock>
+      <CaseChapter {...chapterById("problem")} />
 
       <CaseChapter {...chapterById("concepts")} />
 
       <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="Three directions tested against the same failure mode — only one survives a pipeline that can fail." />
+        <VisualBlock caption="Two-mode sidebar: entry depends on a screen that can fail. Portfolio as a tab: switching lands back in All Accounts. Disabled sections, logo as home: nothing breaks.">
+          <OmnyVisual
+            src="/casestudy/omny/omn-vis-2.png"
+            alt="Three navigation concepts side by side: Option 1, a sidebar that swaps between brand portfolio and workspace modes; Option 2, the portfolio with an account switcher; Option 3, the existing navigation with a workspace dropdown and the logo as home."
+          />
+        </VisualBlock>
       </ThreeColumnBlock>
 
-      <CaseChapter {...chapterById("suppression")} />
+      <CaseChapter {...chapterById("list-item")} />
 
       <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="Same problem, three attempts — styling gave way to structure." />
+        <VisualBlock caption="Dropdown iterations: All Accounts moves to the bottom of the list, with search as the way in.">
+          <OmnyVisual
+            src="/casestudy/omny/omn-vis-3.png"
+            alt="Several iterations of the workspace dropdown, each with a search field, the workspace list, and All Accounts at the bottom."
+          />
+        </VisualBlock>
       </ThreeColumnBlock>
 
       <CaseChapter {...chapterById("button")} />
 
       <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="Requested: a new button above the switcher. Shipped: the existing logo does the same job — nothing added." />
-      </ThreeColumnBlock>
-
-      <CaseChapter {...chapterById("how-built")} />
-
-      <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="Client-review pass (Figma AI, left) next to the production-ready version rebuilt for handoff (right)." />
+        <VisualBlock caption="The approved spec: navbar, header and dropdown states. Hovering the logo goes back to the brand portfolio.">
+          <OmnyVisual
+            src="/casestudy/omny/omn-vis-4.png"
+            alt="Final specification: navbar states for brand portfolio and workspace selected, header states including a logo hover tooltip reading 'Go to brand portfolio', and dropdown states with and without a workspace selected."
+          />
+        </VisualBlock>
       </ThreeColumnBlock>
 
       <CaseChapter {...chapterById("where-it-stands")} />
 
       <ThreeColumnBlock columns={false}>
-        <VisualBlock caption="The spec handed to engineering, 29 June 2026 — approved, not yet built." />
+        <VisualBlock caption="The approved designs. The switcher's actions now read Add Workspace and Manage Workspaces, not Add Account.">
+          <OmnyVisual
+            src="/casestudy/omny/omn-vis-5.png"
+            alt="Final designs: the navbar in brand-portfolio and workspace states, the workspace dropdown with search, Add Workspace and Manage Workspaces, and the performance dashboard."
+          />
+        </VisualBlock>
       </ThreeColumnBlock>
 
       <CaseChapter {...chapterById("revisit")} />
 
-      {omnyCaseStudy.closingQuote && (
-        <ThreeColumnBlock columns>
-          <CasePullQuote
-            label={omnyCaseStudy.closingQuote.label}
-            quote={omnyCaseStudy.closingQuote.quote}
-          />
-        </ThreeColumnBlock>
-      )}
+      <CaseChapter {...chapterById("process")} />
 
       <ThreeColumnBlock columns={false}>
         <EndOfArticleMarker />

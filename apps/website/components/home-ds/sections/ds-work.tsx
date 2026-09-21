@@ -3,23 +3,17 @@ import { Section } from "@packages/ds-ui";
 import { workImages, fallbackImage } from "../images";
 import { TitleContainer } from "../library/texts/title-container";
 import { CaseStudyCard } from "../library/cards/case-study-card";
-import { ProjectCard } from "../library/cards/project-card";
 import { ContainerBlock } from "../library/blocks/container-block";
 import { ContentBlock } from "../library/blocks/content-block";
 
 /**
- * Figma's Section-work is two tiers, not a stack of identical rows: one
- * featured full-width `case-study-card` (image 665 left / text 439 right),
- * then a "case study blocks" frame of `project-card`s two across (540 wide,
- * 24 gap, image on top).
- *
- * Figma draws exactly two cards in that lower grid; we render every remaining
- * active case study there instead of truncating to two, so the grid simply
- * runs to a second row rather than silently dropping real work.
+ * Section-work: every active case study as a full-width `case-study-card`
+ * (image 665 left / text 439 right), stacked, all the same orientation.
+ * Replaces the old featured-card + two-across `project-card` grid so every
+ * case study gets the same weight.
  */
 export function DsWork({ heading, intro, works }: { heading: string; intro: string; works: WorkCard[] }) {
   const active = works.filter((w) => w.active);
-  const [featured, ...rest] = active;
 
   return (
     <Section bg="paper" pad="none" id="work">
@@ -29,44 +23,22 @@ export function DsWork({ heading, intro, works }: { heading: string; intro: stri
         </ContentBlock>
       </ContainerBlock>
 
-      {featured && (
-        <ContainerBlock>
+      {active.map((work) => (
+        <ContainerBlock key={work.id}>
           <ContentBlock>
             <CaseStudyCard
-              image={workImages[featured.id] ?? fallbackImage}
-              alt={featured.title}
-              tags={featured.tags}
-              title={featured.title}
-              description={featured.description}
-              metric={featured.metric}
-              metricLabel={featured.metricLabel}
-              href={featured.href}
+              image={workImages[work.id] ?? fallbackImage}
+              alt={work.title}
+              tags={work.tags}
+              title={work.title}
+              description={work.description}
+              metric={work.metric}
+              metricLabel={work.metricLabel}
+              href={work.href}
             />
           </ContentBlock>
         </ContainerBlock>
-      )}
-
-      {rest.length > 0 && (
-        <ContainerBlock>
-          <ContentBlock>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {rest.map((work) => (
-                <ProjectCard
-                  key={work.id}
-                  image={workImages[work.id] ?? fallbackImage}
-                  alt={work.title}
-                  tags={work.tags}
-                  title={work.title}
-                  description={work.description}
-                  metric={work.metric}
-                  metricLabel={work.metricLabel}
-                  href={work.href}
-                />
-              ))}
-            </div>
-          </ContentBlock>
-        </ContainerBlock>
-      )}
+      ))}
     </Section>
   );
 }

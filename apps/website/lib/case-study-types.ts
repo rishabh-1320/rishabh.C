@@ -20,7 +20,8 @@ export type CaseStudyStep = { title: string; description: string };
  * verdict. The one shape in this file that isn't flat: `rows` is a 2-D array,
  * and every row is expected to be `headers.length` long.
  *
- * Added for the Omny case study, whose argument turns on two such comparisons.
+ * Not used by any case study at the moment (Omny's two comparisons were
+ * rewritten as prose); `CaseTable` and its stories keep the shape alive.
  * Deliberately plain strings, like every other type here — a table is copy, not
  * layout, so it stays in the data file rather than becoming a hand-built
  * per-page component.

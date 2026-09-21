@@ -54,7 +54,7 @@ export function AiToolTile({ name, icon }: { name: string; icon: string }) {
 
   return (
     <div
-      className="relative flex size-32 shrink-0 items-center justify-center border border-ds-hairline bg-ds-surface-paper"
+      className="relative flex size-32 shrink-0 items-center justify-center border border-ds-hairline bg-ds-surface-paper transition-all hover:-translate-y-0.5 hover:border-ds-accent hover:shadow-ds-card"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >

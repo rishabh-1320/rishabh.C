@@ -19,8 +19,13 @@ export function DsMetrics({ stats }: { stats: HomeContent["stats"] }) {
       </ContainerBlock>
 
       {/* Rails on the sides only — Figma draws no rule under the stats row. */}
+      {/* bottomBorder on (was off): this is the only section boundary on the
+          homepage with no hairline — every other section (Skill, About) gets
+          one for free from its own ContentBlock's default bottom border. This
+          is both "a divider under the KPI cards" and "a top divider for
+          Selected work" — the same line, read from either side of it. */}
       <ContainerBlock>
-        <ContentBlock bottomBorder={false} padTop="none" padBottom="none" padX={false}>
+        <ContentBlock padTop="none" padBottom="none" padX={false}>
           <div className="grid grid-cols-2 md:grid-cols-4">
             {stats.map((stat) => (
               <MetricCardDiv key={stat.label} value={stat.value} label={stat.label} variant="panel" />

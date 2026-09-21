@@ -1,4 +1,5 @@
 import type { IdeologyPrinciple } from "@/lib/types";
+import { GsapReveal } from "@/components/gsap-reveal";
 import { WorkPhilosophyCard } from "../library/cards/work-philosophy-card";
 
 /**
@@ -36,17 +37,45 @@ const ICONS: Record<NonNullable<IdeologyPrinciple["icon"]>, JSX.Element> = {
   )
 };
 
+/**
+ * Tints a trailing phrase in the brand accent — the same manual two-tone
+ * emphasis the hero and CTA footer use, scoped to the one card that takes it.
+ */
+export function EmphasizePhrase({ text, phrase }: { text: string; phrase: string }) {
+  const idx = text.indexOf(phrase);
+  if (idx === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <span className="text-ds-accent">{phrase}</span>
+      {text.slice(idx + phrase.length)}
+    </>
+  );
+}
+
 export function MethodologyGrid({ principles }: { principles: IdeologyPrinciple[] }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4">
-      {principles.map((principle) => (
+    // Each card slides in from the right and settles, one after the next
+    // across the row, then rests — `:scope > *` targets the cards themselves,
+    // which are this grid's direct children. Reduced motion skips it.
+    <GsapReveal
+      className="grid grid-cols-2 md:grid-cols-4"
+      preset="slideInRight"
+      childSelector=":scope > *"
+      stagger={0.12}
+    >
+      {principles.map((principle, i) => (
         <WorkPhilosophyCard
           key={principle.id}
           icon={principle.icon && ICONS[principle.icon]}
-          title={principle.title}
+          title={
+            principle.variant === "accent" ? <EmphasizePhrase text={principle.title} phrase="I decide" /> : principle.title
+          }
           description={principle.description}
+          showRightBorder={i < principles.length - 1}
+          accent={principle.variant === "accent"}
         />
       ))}
-    </div>
+    </GsapReveal>
   );
 }

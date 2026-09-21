@@ -2,6 +2,7 @@ import type { HeroContent } from "@/lib/types";
 import { Section } from "@packages/ds-ui";
 import { HeroTitle } from "../site-components/hero-title";
 import { StripePanel } from "../site-components/stripe-panel";
+import { HeroCarousel } from "../site-components/hero-carousel";
 import { SectionRow } from "../site-components/section-row";
 import { Block } from "../site-components/block";
 
@@ -34,14 +35,7 @@ export function DsHero({ hero }: { hero: HeroContent }) {
       <StripePanel crossFade>
         <SectionRow>
           <Block border="none" pad="open-bottom">
-            <div className="overflow-hidden rounded-ds-chrome shadow-ds-card-hover">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={hero.image}
-                alt="B2B enterprise analytics dashboard designed by Rishabh"
-                className="block w-full"
-              />
-            </div>
+            <HeroCarousel slides={hero.dashboards} />
           </Block>
         </SectionRow>
       </StripePanel>

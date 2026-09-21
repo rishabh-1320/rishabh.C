@@ -25,8 +25,8 @@ function EmphasizedTitle({ text, accent }: { text: string; accent: string }) {
 
 /**
  * Figma case-study hero — the assembled template's opening block (node
- * 573:8651): a muted badge row, a two-tone 90px title, a 32px subtitle in
- * gray/600, then an optional full-bleed visual with its caption.
+ * 573:8651): a muted badge row, a two-tone 64px title, a 24px subtitle in
+ * secondary color, then an optional full-bleed visual with its caption.
  *
  * No ContainerBlock wrapper: the real instance sits full-bleed with only the
  * content-block's own padding, not nested inside the homepage's 120px rail.
@@ -34,6 +34,12 @@ function EmphasizedTitle({ text, accent }: { text: string; accent: string }) {
  * The badges are `bare` (muted #A5A19C) here, not the `accent-bare` orange the
  * earlier hero (node 480:4296) used — the template's Badge Group takes the
  * default tone.
+ *
+ * The subtitle uses `"Section Title"` with a size override rather than that
+ * role's own default: `"Section Title"` is sized for its majority caller
+ * (SideText's sidebar heading, 18px) — the hero subtitle is this role's one
+ * other consumer and needs its own larger, clearly-a-subtitle-not-a-heading
+ * size instead of inheriting whatever the sidebar needs.
  */
 export function CaseHero({
   tags,
@@ -65,7 +71,11 @@ export function CaseHero({
         <TextContainerCase type="Display Hero" className="w-full">
           <EmphasizedTitle text={title} accent={accent} />
         </TextContainerCase>
-        <TextContainerCase type="Section Title" as="p" className="w-full !text-ds-case-muted">
+        <TextContainerCase
+          type="Section Title"
+          as="p"
+          className="w-full !text-[20px] !font-normal !leading-[1.4] !tracking-normal md:!text-[24px] !text-ds-case-body"
+        >
           {subtitle}
         </TextContainerCase>
         {withVisual && <VisualBlock caption={caption}>{visual}</VisualBlock>}

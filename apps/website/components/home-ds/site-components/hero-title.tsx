@@ -44,14 +44,16 @@ export function HeroTitle({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      <Text variant="hp-eyebrow-loose" className="uppercase text-ds-accent">
-        {eyebrow}
-      </Text>
-      <Text variant="display-script">
+      <Text variant="hp-eyebrow-loose">{eyebrow}</Text>
+      {/* Name is a stylized wordmark, not a heading — the page's one <h1> is
+          the value-prop sentence below, which is what actually describes the
+          page for SEO/screen readers. Without this override `display-script`
+          defaults to h2, leaving the page with no h1 at all. */}
+      <Text variant="display-script" as="p">
         {name}
         <span className="text-ds-accent">.</span>
       </Text>
-      <Text variant="hp-headline" as="p" className="mx-auto mt-3 w-full max-w-3xl text-balance">
+      <Text variant="hp-headline" as="h1" className="mx-auto mt-3 w-full max-w-3xl text-balance">
         <EmphasizedHeadline text={headline} emphasize={emphasize} />
       </Text>
     </div>

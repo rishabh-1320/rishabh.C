@@ -3,7 +3,7 @@ import type { HomeContent } from "./types";
 export const homeContent: HomeContent = {
   statusBarText: "Open to work · Bangalore, IST (UTC +5:30)",
   siteName: "Rishabh",
-  resumeUrl: "https://drive.google.com/file/d/1yuRPDLlRh_Q7rkXvQfxWwoOZYhgisN42/view?usp=drive_link",
+  resumeUrl: "https://drive.google.com/file/d/1L0yZpq8oJX1rf2jqtM8EE9qaVNaGywrh/view?usp=sharing",
   nav: [
     { label: "Work", href: "/#features" },
     { label: "AI Explorations", href: "/#ai-exploration" },
@@ -15,7 +15,27 @@ export const homeContent: HomeContent = {
     h1: "I design B2B enterprise tools where clarity is the only metric that matters.",
     subLine: "Bridging the gap between architectural rigor and digital scalability. I design complex workflows for high-stakes environments where clarity is the only metric that matters.",
     metrics: ["5 SaaS products", "5 domains", "3 design systems", "AI in production workflow"],
-    image: "https://framerusercontent.com/images/evb8WhW5MaVa23RUApiaX1mK1ic.png?width=2290&height=1474"
+    // The hero carousel. Slide 1 is the existing image (still hotlinked from
+    // framerusercontent.com — self-hosting it is a separate, pending item).
+    // Slides 2 and 3 render a placeholder frame until a `src` is filled in:
+    // drop the file in public/ and point `src` at it, e.g. "/hero/omny.png".
+    dashboards: [
+      {
+        src: "https://framerusercontent.com/images/evb8WhW5MaVa23RUApiaX1mK1ic.png?width=2290&height=1474",
+        alt: "B2B enterprise analytics dashboard designed by Rishabh",
+        caption: "Enterprise analytics dashboard"
+      },
+      {
+        src: "/hero/omny-marketplace.png",
+        alt: "Omny marketplace dashboard: revenue KPI cards above a weekly performance table with supply, listing and advertising metrics",
+        caption: "Omny — Amazon marketplace performance"
+      },
+      {
+        src: "/hero/timelabs-onboarding.png",
+        alt: "Timelabs onboarding screen: a new joiner's verification, documents and orientation steps beside their joining details",
+        caption: "Timelabs — employee onboarding"
+      }
+    ]
   },
 
   logoStrip: {
@@ -55,9 +75,9 @@ export const homeContent: HomeContent = {
     },
     {
       id: "03",
-      title: "AI accelerates. Designers decide.",
+      title: "AI accelerates, I decide",
       description: "AI for layouts. Designers set the work.",
-      variant: "blue",
+      variant: "accent",
       icon: "ai"
     },
     {
@@ -73,6 +93,32 @@ export const homeContent: HomeContent = {
   worksIntro: "Client work presented as UX case studies — the problem, the decisions, and what shipped.",
   works: [
     {
+      id: "work-prototype-production",
+      title: "Designing a product from prototype to production without a single Figma screen",
+      description:
+        "A multi-role platform for youth cricket academies, designed entirely in code with Claude and reviewed on a live link. Figma held the design system and nothing else. Live in under five months.",
+      role: "Product design in code, with my lead designer",
+      year: "2026",
+      company: "Quixera",
+      href: "/casestudy/prototype-to-production",
+      ctaLabel: "View case study",
+      active: true,
+      tags: ["Design in code", "AI", "B2B SaaS"]
+    },
+    {
+      id: "work-cricmax",
+      title: "Getting AI to build screens that actually use a design system",
+      description:
+        "Handed a code generator the design decisions instead: which component to use when, what belongs on a page, what to do when nothing fits. Claude Code builds the screens; the choices come from the design system.",
+      role: "Design system and frontend, solo",
+      year: "2026",
+      company: "Quixera",
+      href: "/casestudy/cricmax",
+      ctaLabel: "View case study",
+      active: true,
+      tags: ["AI", "Design System", "Frontend"]
+    },
+    {
       id: "work-chestnut",
       title: "Standardizing Chestnut, a producer performance platform for insurance",
       description: "Standardized fragmented patterns, owned the design system, and shipped new features. Cut UX inconsistencies by 30–40% and design-to-dev rework by 20–25%.",
@@ -81,7 +127,7 @@ export const homeContent: HomeContent = {
       company: "Tcules",
       href: "/casestudy/chestnut",
       ctaLabel: "View case study",
-      active: true,
+      active: false,
       tags: ["Product", "B2B", "Design System"],
       metric: "30–40%",
       metricLabel: "fewer UX inconsistencies"
@@ -94,7 +140,7 @@ export const homeContent: HomeContent = {
       year: "2023–2024",
       company: "Timelabs",
       ctaLabel: "View case study",
-      active: true,
+      active: false,
       href: "/casestudy/dashboard",
       tags: ["Dashboard", "Analytics", "Enterprise"],
       metric: "2,000+",
@@ -108,6 +154,8 @@ export const homeContent: HomeContent = {
       year: "2024–2025",
       company: "Timelabs",
       ctaLabel: "View case study",
+      // Hidden from the homepage Work list by request. The case study itself
+      // stays published and reachable at /casestudy/onboarding.
       active: false,
       href: "/casestudy/onboarding",
       tags: ["Onboarding", "HRMS", "Flow"]
@@ -140,7 +188,7 @@ export const homeContent: HomeContent = {
   ],
 
   aiWorkflow: {
-    heading: "AI accelerates. Designers decide.",
+    heading: "AI accelerates, I decide",
     intro: "Use AI for layouts and momentum. The direction still has to come from a human who gives a damn.",
     tools: [
       { name: "Claude", description: "Thinking out loud. Most design decisions get pressure-tested here first.", icon: "/ai-tools/claude.svg" },

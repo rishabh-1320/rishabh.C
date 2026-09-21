@@ -3,7 +3,7 @@ import { cn } from "@packages/ds-ui";
 import { VisualBlock } from "./visual-block";
 
 /**
- * Figma "Visual Blick" (node 578:21799) — two Visual Blocks side by side in a
+ * Figma "Visual Block" (node 578:21799) — two Visual Blocks side by side in a
  * full-bleed block, 24px apart, each taking half the width. Captions on, badge
  * row off (`badge={false}` on both instances).
  *

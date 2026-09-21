@@ -1,16 +1,13 @@
+import Image from "next/image";
 import type { HomeContent } from "@/lib/types";
 import { Section, Text } from "@packages/ds-ui";
-import { galleryImages, timelineImage } from "../images";
+import { galleryImages } from "../images";
 import { TitleContainer } from "../library/texts/title-container";
 import { ContainerBlock } from "../library/blocks/container-block";
 import { ContentBlock } from "../library/blocks/content-block";
-import { TimelineCard } from "../site-components/timeline-card";
-import { TextContainer } from "../library/texts/text-container";
 
 export function DsAbout({ about }: { about: HomeContent["about"] }) {
-  const [imgA, imgB, imgC] = about.photoSrc
-    ? [{ src: about.photoSrc, alt: "Rishabh" }, ...galleryImages]
-    : galleryImages;
+  const [imgA, imgB] = galleryImages;
 
   return (
     <Section bg="paper" pad="none" id="about">
@@ -21,9 +18,11 @@ export function DsAbout({ about }: { about: HomeContent["about"] }) {
       </ContainerBlock>
 
       {/* Figma runs the bio copy and the collage as one block, copy first —
-          you read who he is, then see the workspace. */}
+          you read who he is, then see the workspace. This is the last block
+          on the homepage before the footer — no bottom border/dots here, by
+          request: a clean run straight into the footer, no divider line. */}
       <ContainerBlock>
-        <ContentBlock padTop="both" padBottom="both" className="flex flex-col gap-18">
+        <ContentBlock padTop="both" padBottom="both" bottomBorder={false} className="flex flex-col gap-18">
           <div className="flex flex-col gap-8">
             {about.bio.map((para, i) => (
               <Text key={i} variant="hp-bio">
@@ -33,61 +32,21 @@ export function DsAbout({ about }: { about: HomeContent["about"] }) {
             <Text variant="hp-body">{about.currentlyLine}</Text>
           </div>
 
-          {/* 3-col collage: outer columns pair a big image with an offset accent
-              square (mirrored top/bottom), the center column is one full-height
-              image — traced from the Figma export's exact column geometry. */}
-          <div className="grid grid-cols-3 gap-6">
-            <div className="flex flex-col gap-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imgA.src} alt={imgA.alt} className="aspect-[368/276] w-full rounded-ds-card object-cover" />
-              <div className="flex justify-end">
-                <div className="aspect-square w-1/3 rounded-ds-card bg-ds-surface-sunken" />
-              </div>
+          {/* Two images side by side. The previous 3-up collage (one big image +
+              offset accent square per outer column, one full-height center
+              image) depended on each image having its own distinct aspect
+              ratio; once all three were standardized to 16:9 for the site-wide
+              image pass, the offset squares and the "full-height" center
+              column no longer read as anything — just three flat strips.
+              Simplified to two clean 16:9 photos, stacked on mobile. */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="relative aspect-video w-full overflow-hidden rounded-ds-card">
+              <Image src={imgA.src} alt={imgA.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`object-cover ${imgA.position}`} />
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgB.src} alt={imgB.alt} className="aspect-[368/400] w-full rounded-ds-card object-cover" />
-            <div className="flex flex-col gap-6">
-              <div className="flex justify-start">
-                <div className="aspect-square w-1/3 rounded-ds-card bg-ds-surface-sunken" />
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imgC.src} alt={imgC.alt} className="aspect-[368/276] w-full rounded-ds-card object-cover" />
+            <div className="relative aspect-video w-full overflow-hidden rounded-ds-card">
+              <Image src={imgB.src} alt={imgB.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`object-cover ${imgB.position}`} />
             </div>
           </div>
-        </ContentBlock>
-      </ContainerBlock>
-
-      {/* Timeline runs the full content width with the image stacked beneath
-          it (Figma 1104x592), not beside it. */}
-      <ContainerBlock>
-        <ContentBlock padTop="none" padBottom="none" className="flex flex-col gap-6 pb-18 pt-30">
-          <TextContainer title="Timeline" className="!items-start !text-left" />
-
-          <div className="flex flex-col gap-4">
-            <Text variant="hp-year" className="!text-ds-accent">
-              now
-            </Text>
-
-            {about.experiences.map((exp, i) => (
-              <TimelineCard
-                key={exp.company}
-                company={exp.company}
-                period={exp.period}
-                current={i === 0}
-                description={exp.description ?? exp.projects?.map((p) => p.name).join(" · ") ?? ""}
-                tags={exp.projects?.map((p) => p.name)}
-              />
-            ))}
-
-            <Text variant="hp-year">2022</Text>
-          </div>
-
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={timelineImage.src}
-            alt={timelineImage.alt}
-            className="aspect-[1104/592] w-full rounded-ds-card object-cover"
-          />
         </ContentBlock>
       </ContainerBlock>
     </Section>

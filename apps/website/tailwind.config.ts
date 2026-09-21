@@ -317,7 +317,10 @@ const config: Config = {
         // Very slow, ambient — moving by exactly one copy-width (25% of the
         // 4x track, see Marquee) takes 59s. motion-safe: only so it's inert
         // under prefers-reduced-motion.
-        marquee: "marquee 59s linear infinite"
+        marquee: "marquee 59s linear infinite",
+        // The hero carousel's countdown rule. Duration is set inline per slide
+        // from the component's INTERVAL_MS, so the two can never drift apart.
+        "hero-progress": "hero-progress 5s linear forwards"
       },
       keyframes: {
         "fade-up": {
@@ -327,6 +330,10 @@ const config: Config = {
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-25%)" }
+        },
+        "hero-progress": {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" }
         }
       }
     }

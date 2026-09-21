@@ -3,14 +3,24 @@ import { workImages, fallbackImage } from "../home-ds/images";
 import { ThreeColumnBlock } from "../home-ds/library/case-study-blocks/three-column-block";
 import { TextContainerCase } from "../home-ds/library/texts/text-container-case";
 
-const CASE_STUDIES = [
+/** Exported so the site footer lists exactly these, rather than a second copy
+ *  that could fall out of step when a case study is added. */
+export const CASE_STUDIES = [
   {
-    id: "chestnut",
-    workId: "work-chestnut",
-    title: "Standardizing Chestnut",
-    subtitle: "Insurance SaaS · Design system in code",
-    tags: ["Product", "Design System"],
-    href: "/casestudy/chestnut"
+    id: "prototype-to-production",
+    workId: "work-prototype-production",
+    title: "Prototype to Production",
+    subtitle: "A product designed in code, with no Figma screens",
+    tags: ["Design in code", "AI"],
+    href: "/casestudy/prototype-to-production"
+  },
+  {
+    id: "cricmax",
+    workId: "work-cricmax",
+    title: "Cricmax AI Design System",
+    subtitle: "Getting AI to build screens that use a design system",
+    tags: ["AI", "Design System"],
+    href: "/casestudy/cricmax"
   },
   {
     id: "dashboard",

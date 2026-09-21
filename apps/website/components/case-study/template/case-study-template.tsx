@@ -57,11 +57,13 @@ export function CaseStudyTemplate() {
         ]}
       />
 
-      {/* 4 — Sub-introduction, content column only (573:8737) */}
+      {/* 4 — Sub-introduction, content column only (573:8737). Reuses `H2` —
+          `Section H2` was retired, it was the same 36px semibold under a
+          second name with an orphan 46px desktop step. */}
       <ThreeColumnBlock>
-        <TextContainerCase type="Section H2">
-          text wil come here, a sub introduction or something needs to come here and things can be
-          explained
+        <TextContainerCase type="H2">
+          Text will come here — a sub-introduction or something needs to come here, and things can
+          be explained
         </TextContainerCase>
       </ThreeColumnBlock>
 
@@ -87,7 +89,7 @@ export function CaseStudyTemplate() {
       {/* 8 — Titles in both margins (573:8870) */}
       <ThreeColumnBlock
         left={<SideText title="What We Learned" />}
-        right={<SideText title="Who Am I Learned" body={BODY} />}
+        right={<SideText title="What I Learned" body={BODY} />}
       >
         <TextContainerCase type="Prose">{BODY}</TextContainerCase>
       </ThreeColumnBlock>

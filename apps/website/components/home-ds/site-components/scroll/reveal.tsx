@@ -80,13 +80,22 @@ export function Reveal({
 
   const hidden = armed && !revealed;
 
+  // `transform` is only set while actually hidden/animating — once revealed
+  // it's omitted rather than left at "translateY(0)". Any non-`none` transform,
+  // including a zero-distance one, creates a new CSS stacking context for the
+  // rest of that element's life. With every homepage section wrapped in its
+  // own Reveal, that permanently walled each section off from the others: a
+  // z-index inside one Reveal could never out-rank content in a sibling
+  // Reveal, since the browser compares the (z-index-less) Reveal wrappers
+  // themselves first. This is why DotConnect's z-index fix worked at every
+  // boundary *inside* a section but not at the seams *between* sections.
   return (
     <div
       ref={ref}
       className={className}
       style={{
         opacity: hidden ? 0 : 1,
-        transform: hidden ? "translateY(32px)" : "translateY(0)",
+        ...(hidden ? { transform: "translateY(32px)" } : {}),
         transition:
           "opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
         transitionDelay: `${delay}ms`,

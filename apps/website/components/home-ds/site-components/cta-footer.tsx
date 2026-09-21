@@ -1,14 +1,7 @@
-import { Text } from "@packages/ds-ui";
+import { ButtonLink, LinkedinIcon, Text } from "@packages/ds-ui";
 import { SectionRow } from "./section-row";
 import { Block } from "./block";
-
-// Exported so the navbar's LinkedIn button reuses the exact same glyph (same
-// icon rendered in two places on the page must never drift apart).
-export const LinkedinIcon = (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <path d="M4 7.5H4.01M4 9V17M10 17V12.5C10 11 11 10 12.5 10C14 10 15 11 15 12.5V17M10 9V17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+import { SiteFooter } from "./site-footer";
 
 /**
  * Splits the tagline into quiet-connector / bright-emphasis spans (matching the
@@ -47,7 +40,9 @@ function EmphasizedTagline({ text, emphasize }: { text: string; emphasize: strin
  */
 export function CtaFooter({
   closingLine,
+  email,
   linkedinUrl,
+  resumeUrl,
   footerNote,
   location,
   emphasize
@@ -67,9 +62,7 @@ export function CtaFooter({
         <Block width="wide" border="none" pad="none">
           <div className="flex flex-col items-center gap-10 text-center">
             <div className="flex flex-col items-center gap-3">
-              <Text variant="hp-eyebrow-loose" className="uppercase text-ds-accent">
-                Product Designer
-              </Text>
+              <Text variant="hp-eyebrow-loose">Product Designer</Text>
               <Text variant="hp-brand" className="text-ds-on-ink-warm">
                 Rishabh<span className="text-ds-accent">.</span>
               </Text>
@@ -82,36 +75,29 @@ export function CtaFooter({
               </Text>
             </div>
 
-            <a
+            <ButtonLink
               href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-ds-card border border-ds-surface-veil bg-ds-surface-veil px-8 py-4 font-ds-inter text-[16px] font-normal leading-[1.4] text-white"
+              variant="inverse"
+              size="lg"
+              shape="rounded"
+              leadingIcon={<LinkedinIcon />}
             >
-              {LinkedinIcon}
               LinkedIn
-            </a>
+            </ButtonLink>
           </div>
         </Block>
         </SectionRow>
       </div>
 
-      <div className="py-12">
-        <SectionRow>
-        <Block width="wide" border="none" pad="none">
-          <div className="flex flex-col items-start justify-between gap-3 text-left md:flex-row md:items-center">
-            <p className="font-ds-inter text-[20px] font-light">
-              <span className="text-ds-on-ink-warm">Portfolio website</span>
-              <span className="text-ds-accent">.</span>
-            </p>
-            <div className="flex flex-col gap-1 font-ds-inter text-[16px] font-normal leading-[1.4] tracking-[-0.025em] text-ds-on-ink-faint sm:flex-row sm:items-center sm:gap-2">
-              <span>{footerNote}</span>
-              <span>{location}</span>
-            </div>
-          </div>
-        </Block>
-        </SectionRow>
-      </div>
+      <SiteFooter
+        email={email}
+        linkedinUrl={linkedinUrl}
+        resumeUrl={resumeUrl}
+        footerNote={footerNote}
+        location={location}
+      />
     </footer>
   );
 }

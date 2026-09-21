@@ -2,25 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Text, cn } from "@packages/ds-ui";
+import {
+  ArrowUpRightIcon,
+  Button,
+  ButtonLink,
+  CloseIcon,
+  LinkedinIcon,
+  MenuIcon,
+  Text,
+  cn
+} from "@packages/ds-ui";
 import { SectionRow } from "./section-row";
 import { Block } from "./block";
-import { LinkedinIcon } from "./cta-footer";
 
 /** How far past the very top the page must scroll before the nav frosts in. */
 const SCROLL_THRESHOLD = 24;
 
 const HOME_LINKS = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Journey", href: "#journey" }
+  { label: "About", href: "#about" }
 ];
-
-const ArrowUpRightIcon = (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-    <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 type NavLink = { label: string; href: string };
 
@@ -69,72 +70,45 @@ export function NavBar({
             scrolled && "bg-ds-surface-nav shadow-ds-nav backdrop-blur-md"
           )}
         >
-          <Link href="/" className="font-ds-inter text-[24px] font-light text-ds-nav-muted">
+          <Link
+            href="/"
+            className="font-ds-inter text-[24px] font-light text-ds-nav-muted transition-colors duration-[var(--ds-dur-fast)] hover:text-ds-heading"
+          >
             Portfolio website
             <span className="text-ds-accent">.</span>
           </Link>
 
           <div className="hidden items-center gap-2 md:flex">
             {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className="rounded-ds-control px-4 py-2 font-ds-inter text-[14px] font-normal leading-[1.4] tracking-[-0.015em] text-ds-nav-muted transition-colors duration-[var(--ds-dur-fast)] hover:bg-ds-surface-sunken"
-              >
+              <ButtonLink key={l.label} href={l.href} variant="ghost" shape="rounded">
                 {l.label}
-              </a>
+              </ButtonLink>
             ))}
-            <a
+            <ButtonLink
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-ds-pill bg-ds-accent px-4 py-2 font-ds-inter text-[14px] font-normal leading-[1.4] tracking-[-0.015em] text-ds-on-accent transition-colors duration-[var(--ds-dur-fast)] hover:bg-ds-accent-hover"
+              leadingIcon={<ArrowUpRightIcon />}
             >
-              {/* 4px padding around the 16px icon = 24px total, matching the
-                  Figma export's own wrapper — keeps every nav item's content
-                  box the same 24px height (so every button is exactly 40px
-                  tall with py-2). */}
-              <span className="flex items-center justify-center p-1">{ArrowUpRightIcon}</span>
               Resume
-            </a>
-            <a
+            </ButtonLink>
+            <ButtonLink
               href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
+              icon={<LinkedinIcon />}
               aria-label="LinkedIn"
-              className="flex items-center rounded-ds-pill bg-ds-accent px-4 py-2 text-ds-on-accent transition-colors duration-[var(--ds-dur-fast)] hover:bg-ds-accent-hover"
-            >
-              {/* 2px padding around the 20px icon = 24px total, same reasoning as Resume's icon above. */}
-              <span className="flex items-center justify-center p-0.5">{LinkedinIcon}</span>
-            </a>
+            />
           </div>
 
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            icon={open ? <CloseIcon /> : <MenuIcon />}
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-ds-pill md:hidden"
-          >
-            <span
-              className={cn(
-                "h-0.5 w-5 bg-ds-nav-muted transition-transform duration-[var(--ds-dur-fast)]",
-                open && "translate-y-2 rotate-45"
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-5 bg-ds-nav-muted transition-opacity duration-[var(--ds-dur-fast)]",
-                open && "opacity-0"
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-5 bg-ds-nav-muted transition-transform duration-[var(--ds-dur-fast)]",
-                open && "-translate-y-2 -rotate-45"
-              )}
-            />
-          </button>
+            className="md:hidden"
+          />
         </nav>
 
         {open && (
@@ -145,34 +119,34 @@ export function NavBar({
                   key={l.label}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="border-t border-ds-hairline py-3 first:border-t-0"
+                  className="group border-t border-ds-hairline py-3 first:border-t-0"
                 >
-                  <Text variant="hp-body" as="span">
+                  <Text variant="hp-body" as="span" className="transition-colors duration-[var(--ds-dur-fast)] group-hover:!text-ds-accent">
                     {l.label}
                   </Text>
                 </a>
               ))}
               <div className="mt-3 flex items-center gap-2">
-                <a
+                <ButtonLink
                   href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-ds-pill bg-ds-accent px-4 py-3 font-ds-inter text-[14px] font-normal leading-[1.4] text-ds-on-accent"
+                  size="lg"
+                  leadingIcon={<ArrowUpRightIcon />}
+                  className="flex-1"
                 >
-                  <span className="flex items-center justify-center p-1">{ArrowUpRightIcon}</span>
                   Resume
-                </a>
-                <a
+                </ButtonLink>
+                <ButtonLink
                   href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
                   onClick={() => setOpen(false)}
-                  className="flex items-center rounded-ds-pill bg-ds-accent px-4 py-3 text-ds-on-accent"
-                >
-                  <span className="flex items-center justify-center p-0.5">{LinkedinIcon}</span>
-                </a>
+                  size="lg"
+                  icon={<LinkedinIcon />}
+                  aria-label="LinkedIn"
+                />
               </div>
             </div>
           </div>

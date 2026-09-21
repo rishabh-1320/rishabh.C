@@ -28,6 +28,14 @@ type MockupFrameProps = {
  * grid/flex layout would just reflow/distort at arbitrary widths instead.
  * A width cap keeps their proportions sane even inside a full-bleed section,
  * without risking clipped content.
+ *
+ * The hover lift is deliberately not paired with `cursor-pointer` — these
+ * aren't links, so the pointer shouldn't claim they are. It's the same
+ * "ambient reaction without implying clickability" treatment already used on
+ * the homepage's AI-tool tiles: without it, every visual on a case-study page
+ * sat completely inert while every homepage card had already gained hover
+ * motion, so clicking through to the actual work read as a step down in
+ * production quality rather than the point of the site.
  */
 export function MockupFrame({
   children,
@@ -44,7 +52,7 @@ export function MockupFrame({
     <GsapReveal preset="scaleUp">
       <figure className="mx-auto my-8 max-w-[1400px]">
         <div
-          className={`overflow-hidden rounded-ds-mockup border border-ds-hairline ${
+          className={`overflow-hidden rounded-ds-mockup border border-ds-hairline transition-all duration-slow ease-out-quart hover:-translate-y-1 hover:shadow-ds-card-hover ${
             isLegacy ? "bg-ds-surface-mist" : "bg-ds-mockup-bg"
           } ${className ?? ""}`}
         >

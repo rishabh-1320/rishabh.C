@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Text, cn } from "@packages/ds-ui";
 import { MinimalBadge } from "../misc/minimal-badge";
 import { ArrowCircleButton } from "../misc/arrow-circle-button";
@@ -13,6 +12,13 @@ const PADDING: Record<CardTitlePadding, string> = {
   project: "p-4"
 };
 
+/**
+ * Pure content — no link of its own. The card that renders this (ProjectCard
+ * / CaseStudyCard) wraps its *whole* card, image included, in the `<Link>`;
+ * previously only this half was clickable, so the image was dead space. This
+ * expects a `group` ancestor and only adds the `group-hover:` reactions —
+ * the ancestor owns the link, the cursor, and the click target.
+ */
 export function CardTitle({
   tags,
   title,
@@ -20,7 +26,6 @@ export function CardTitle({
   metric,
   metricLabel,
   padding = "casestudy",
-  href,
   className
 }: {
   tags: string[];
@@ -29,10 +34,9 @@ export function CardTitle({
   metric?: string;
   metricLabel?: string;
   padding?: CardTitlePadding;
-  href?: string;
   className?: string;
 }) {
-  const content = (
+  return (
     // Figma pins the metric/CTA row to the bottom edge of the card and lets
     // the gap above it absorb whatever height is left. A fixed gap instead
     // left a visible void on cards that carry no metric (the arrow button
@@ -48,7 +52,9 @@ export function CardTitle({
           ))}
         </div>
         <div className="flex flex-col gap-4">
-          <Text variant="hp-card-title">{title}</Text>
+          <Text variant="hp-card-title" className="transition-colors duration-fast group-hover:text-ds-accent">
+            {title}
+          </Text>
           <Text variant="hp-body">{description}</Text>
         </div>
       </div>
@@ -64,16 +70,13 @@ export function CardTitle({
             </Text>
           </div>
         )}
-        <ArrowCircleButton className={metric ? undefined : "ml-auto"} />
+        <ArrowCircleButton
+          className={cn(
+            "transition-all duration-fast group-hover:border-ds-accent group-hover:bg-ds-accent group-hover:text-ds-on-accent group-hover:translate-x-0.5",
+            !metric && "ml-auto"
+          )}
+        />
       </div>
     </div>
-  );
-
-  return href ? (
-    <Link href={href} className="block h-full cursor-pointer">
-      {content}
-    </Link>
-  ) : (
-    content
   );
 }

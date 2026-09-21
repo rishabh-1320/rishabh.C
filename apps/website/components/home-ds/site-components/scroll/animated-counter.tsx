@@ -40,10 +40,15 @@ export function AnimatedCounter({
     if (!parsed || prefersReduced || typeof IntersectionObserver === "undefined") return;
 
     const { prefix, target, suffix } = parsed;
-    setDisplay(`${prefix}0${suffix}`);
 
     let raf = 0;
     const run = () => {
+      // Zeroed lazily, right as the count-up actually starts — not on mount.
+      // Zeroing unconditionally here used to leave any stat below the 30%
+      // visibility threshold (e.g. a short viewport, or a row that loads
+      // partly below the fold) stuck reading "0k+" until scrolled further,
+      // instead of showing its real value while waiting to animate.
+      setDisplay(`${prefix}0${suffix}`);
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / duration, 1);
