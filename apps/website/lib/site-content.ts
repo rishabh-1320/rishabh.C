@@ -75,9 +75,9 @@ export const homeContent: HomeContent = {
     },
     {
       id: "03",
-      title: "AI accelerates, I decide",
+      title: "AI accelerates. I decide.",
       description: "AI for layouts. Designers set the work.",
-      variant: "accent",
+      variant: "blue",
       icon: "ai"
     },
     {

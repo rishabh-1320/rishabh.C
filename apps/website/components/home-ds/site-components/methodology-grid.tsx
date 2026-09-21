@@ -68,12 +68,9 @@ export function MethodologyGrid({ principles }: { principles: IdeologyPrinciple[
         <WorkPhilosophyCard
           key={principle.id}
           icon={principle.icon && ICONS[principle.icon]}
-          title={
-            principle.variant === "accent" ? <EmphasizePhrase text={principle.title} phrase="I decide" /> : principle.title
-          }
+          title={principle.title}
           description={principle.description}
           showRightBorder={i < principles.length - 1}
-          accent={principle.variant === "accent"}
         />
       ))}
     </GsapReveal>

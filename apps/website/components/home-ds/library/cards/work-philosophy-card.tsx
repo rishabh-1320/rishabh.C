@@ -29,15 +29,12 @@ export function WorkPhilosophyCard({
   title,
   description,
   showRightBorder = true,
-  accent = false,
   className
 }: {
   icon?: ReactNode;
   title: ReactNode;
   description: string;
   showRightBorder?: boolean;
-  /** Call this card out in the brand accent — icon tint and hover wash. */
-  accent?: boolean;
   className?: string;
 }) {
   return (
@@ -50,21 +47,9 @@ export function WorkPhilosophyCard({
     >
       <div
         aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-slow ease-out-quart group-hover:opacity-100",
-          accent
-            ? "bg-[radial-gradient(circle,_color-mix(in_srgb,var(--ds-color-accent)_16%,transparent)_0%,_transparent_70%)]"
-            : "bg-[radial-gradient(circle,_color-mix(in_srgb,var(--ds-color-nav-muted)_16%,transparent)_0%,_transparent_70%)]"
-        )}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,_color-mix(in_srgb,var(--ds-color-nav-muted)_16%,transparent)_0%,_transparent_70%)] opacity-0 transition-opacity duration-slow ease-out-quart group-hover:opacity-100"
       />
-      <div
-        className={cn(
-          "relative flex items-center justify-center rounded-ds-card p-2",
-          accent ? "bg-ds-accent-soft text-ds-accent" : "text-ds-hp-muted"
-        )}
-      >
-        {icon}
-      </div>
+      <div className="relative flex items-center justify-center rounded-ds-card p-2 text-ds-hp-muted">{icon}</div>
       <div className="relative flex flex-col gap-4">
         <Text variant="hp-card-title-sm">{title}</Text>
         <Text variant="hp-label" className="normal-case">{description}</Text>

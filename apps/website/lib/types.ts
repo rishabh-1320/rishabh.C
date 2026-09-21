@@ -28,7 +28,7 @@ export type IdeologyPrinciple = {
   id: string;
   title: string;
   description: string;
-  variant: "light" | "brand" | "blue" | "dark" | "accent";
+  variant: "light" | "brand" | "blue" | "dark";
   icon?: "systems" | "production" | "ai" | "function";
 };
 
